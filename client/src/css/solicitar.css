@@ -1,0 +1,112 @@
+:root{
+  --primary:#0e9e83;
+  --primary-dark:#0b7d68;
+  --bg:#f5f7f8;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --error:#d64545;
+}
+
+.sol-wrap{
+  padding:22px;
+  background:var(--bg);
+  min-height:calc(100dvh - 64px);
+}
+
+.sol-card{
+  max-width:1000px;
+  margin:0 auto;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px;
+  box-shadow:0 10px 24px rgba(0,0,0,.04);
+}
+
+.sol-card h1{
+  margin:0 0 6px;
+  font-size:22px;
+}
+.subtitle{
+  margin:0 0 20px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.grid-2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.field{ display:flex; flex-direction:column; margin-bottom:12px; }
+.field label{ font-size:13px; margin-bottom:6px; }
+
+.field input[type="text"],
+.field input[type="date"],
+.field select,
+.field textarea{
+  width:100%;
+  padding:12px 14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#f0f0f0;
+  color: #1f2937;
+  outline:none;
+  resize: none;
+  transition:border-color .15s, box-shadow .15s;
+}
+
+.field textarea{ resize:none; }
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(14,158,131,.15);
+}
+
+.checks{
+  display:flex; flex-wrap:wrap; gap:14px 22px;
+  padding-top:4px;
+}
+.check{
+  display:flex; align-items:center; gap:8px;
+  font-size:14px;
+}
+
+.error{ color:var(--error); font-size:12px; margin-top:6px; }
+
+.actions{
+  margin-top:16px;
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+}
+
+.btn{
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:600;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:background .15s, transform .02s, border-color .15s;
+}
+.btn-primary{
+  background:var(--primary);
+  color:#fff;
+}
+.btn-primary:hover{ background:var(--primary-dark); }
+.btn-ghost{
+  background:#fff;
+  border-color:var(--border);
+  color:var(--text);
+}
+.btn-ghost:hover{ background:#f3f6f5; }
+
+@media (max-width:720px){
+  .grid-2{ grid-template-columns:1fr; }
+  .sol-card{ padding:18px; }
+}

@@ -1,0 +1,156 @@
+/* ========== Admin: Solicitudes ========== */
+
+.admin-wrap {
+  min-height: calc(100vh - 64px);
+  padding: 24px;
+  background: #f5f7fa;
+  display: flex;
+  justify-content: center;
+}
+
+.admin-card {
+  width: 100%;
+  max-width: 1100px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(18, 38, 63, 0.06);
+  padding: 20px 20px 8px;
+}
+
+.admin-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.admin-head h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.admin-head .flex {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Tabla ---------- */
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid #e6edf5;
+  border-radius: 12px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+
+.table thead th {
+  text-align: center;
+  background: #f7f9fc;
+  color: #495566;
+  font-weight: 600;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e6edf5;
+  white-space: nowrap;
+}
+
+.table thead th:first-child { border-top-left-radius: 12px; }
+.table thead th:last-child  { border-top-right-radius: 12px; }
+
+.table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #eef3f8;
+  vertical-align: middle;
+}
+
+.table tbody tr:hover { background: #fbfdff; }
+
+.td-addr {
+  max-width: 320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.td-user small { color: #7a8896; display: block; }
+
+/* ---------- Controles de edición ---------- */
+
+.table input[type="number"],
+.table select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #00000000;
+  border-radius: 8px;
+  background: #5ce0b4;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  font-size: 14px;
+  cursor: pointer;
+
+}
+input[type="number"].no-spin::-webkit-outer-spin-button,
+input[type="number"].no-spin::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"].no-spin {
+  -moz-appearance: textfield;
+  appearance: textfield; /* estándar */
+}
+
+.select-filter {
+  max-width: 180px;
+  height: 30px;
+  background: #ffffff;
+  border: 1px solid #dfe6ef;
+  border-radius: 10px;
+  color: #273444;
+}
+.table input[type="number"]:focus,
+.table select:focus {
+  border-color: #e99c3700;
+  background-color: var(--card);
+  color: #273444;
+  box-shadow: 0 0 0 3px rgba(15, 157, 138, .15);
+  
+}
+
+/* ---------- Botones ---------- */
+
+.btn {
+  appearance: none;
+  border: 1px solid #35f7ac;
+  background: #fff;
+  color: #273444;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #ebae2a;     /* verde/teal de EcoTrack */
+  border-color: #0f9d8a00;
+  color: #fff;
+}
+.btn-primary:hover { filter: brightness(0.97); }
+
+.error { color: #c0392b; margin-top: 8px; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 760px) {
+  .admin-card { padding: 16px; }
+  .admin-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .td-addr { max-width: 220px; }
+}
